@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bnext – Conseil et déploiement de solutions de transformation digitale</title>
+<meta name="description" content="Bnext accompagne les dirigeants et les directions métiers dans la conception et le déploiement de solutions digitales concrètes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Compléments pour la liste déroulante, la case à cocher et le message d'état */
+  .contact select{width:100%;font:inherit;padding:12px 14px;border:1px solid #d0d5dd;border-radius:10px;color:var(--nuit);background:#fff}
+  .contact select:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 4px rgba(66,99,235,.15)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--texte)}
+  .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+  .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #statut{font-size:.92rem;font-weight:600;min-height:1.4em}
+  #statut.ok{color:#067647}
+  #statut.ko{color:#b42318}
+  #envoyer[disabled]{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- ===== EN-TÊTE ET NAVIGATION ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Bnext – accueil"><i>B</i><span>b<b>next</b></span></a>
+
+    <!-- Menu mobile en CSS pur : la case à cocher ouvre / ferme le menu -->
+    <input type="checkbox" id="nav-toggle" aria-label="Afficher le menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#expertises">Nos expertises</a>
+      <a href="#solutions">Nos solutions</a>
+      <a href="#approche">Notre approche</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-p" href="#contact">Parler de votre projet</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Bnext · Conseil &amp; transformation digitale</p>
+      <h1>Le digital ne transforme pas une entreprise. <em>Ce sont les solutions qu’elle met en œuvre</em> qui font la différence.</h1>
+      <p class="lead">Nous accompagnons les entreprises dans la conception et le déploiement de solutions digitales qui simplifient leurs opérations, optimisent leurs processus et accélèrent leur développement.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="#expertises">Découvrir nos expertises</a>
+        <a class="btn btn-s" href="#contact">Échanger avec un expert</a>
+      </div>
+    </div>
+
+    <!-- Visuel : systèmes connectés alimentant un tableau de bord -->
+    <svg viewBox="0 0 520 440" role="img" aria-label="Schéma de systèmes connectés alimentant un tableau de bord de pilotage">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4263EB"/><stop offset="1" stop-color="#7c5cf0"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4263EB" stop-opacity=".25"/><stop offset="1" stop-color="#4263EB" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g stroke="#c7d0f5" stroke-width="2" fill="none" stroke-dasharray="5 6">
+        <path d="M70 90 C140 90 130 190 200 190"/><path d="M70 230 H200"/><path d="M70 370 C140 370 130 270 200 270"/>
+      </g>
+      <g fill="#fff" stroke="#e4e8ef" stroke-width="1.5">
+        <rect x="14" y="62" width="112" height="56" rx="14"/><rect x="14" y="202" width="112" height="56" rx="14"/><rect x="14" y="342" width="112" height="56" rx="14"/>
+      </g>
+      <g font-size="13" font-weight="600" fill="#101828" font-family="Inter,sans-serif">
+        <text x="36" y="95">CRM</text><text x="36" y="235">ERP</text><text x="36" y="375">Outils métiers</text>
+      </g>
+      <g fill="url(#g1)"><circle cx="104" cy="90" r="5"/><circle cx="104" cy="230" r="5"/><circle cx="104" cy="370" r="5"/></g>
+      <rect x="180" y="40" width="326" height="360" rx="22" fill="#fff" stroke="#e4e8ef" stroke-width="1.5"/>
+      <rect x="180" y="40" width="326" height="48" rx="22" fill="#F5F7FA"/><rect x="180" y="66" width="326" height="22" fill="#F5F7FA"/>
+      <g fill="#d0d5dd"><circle cx="204" cy="64" r="5"/><circle cx="222" cy="64" r="5"/><circle cx="240" cy="64" r="5"/></g>
+      <g font-family="Inter,sans-serif"><text x="204" y="124" font-size="11" fill="#667085">Tableau de bord Bnext</text><text x="204" y="152" font-size="24" font-weight="700" fill="#101828">Pilotage en temps réel</text></g>
+      <path d="M204 270 L252 240 L300 252 L350 200 L400 214 L482 168 V340 H204Z" fill="url(#g2)"/>
+      <path d="M204 270 L252 240 L300 252 L350 200 L400 214 L482 168" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#4263EB" stroke-width="2.5"><circle cx="350" cy="200" r="5"/><circle cx="482" cy="168" r="5"/></g>
+      <g fill="#e4e8ef"><rect x="204" y="352" width="60" height="30" rx="8"/><rect x="274" y="352" width="60" height="30" rx="8"/><rect x="344" y="352" width="60" height="30" rx="8"/></g>
+      <rect x="414" y="352" width="68" height="30" rx="8" fill="url(#g1)"/>
+      <g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><path d="M436 367h24M452 360l8 7-8 7"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== NOS EXPERTISES ===== -->
+<section id="expertises">
+  <div class="wrap">
+    <p class="eyebrow rev">Nos expertises</p>
+    <h2 class="rev">De la vision stratégique à la transformation opérationnelle.</h2>
+    <p class="lead rev">Quatre domaines d’intervention complémentaires, mobilisés ensemble ou séparément selon la maturité et les priorités de votre organisation.</p>
+    <div class="grid2">
+      <article class="card rev">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/></svg></div>
+        <span class="num">01</span><h3>Conseil &amp; stratégie digitale</h3>
+        <ul><li>Diagnostic de maturité digitale</li><li>Audit des processus existants</li><li>Définition de la feuille de route digitale</li><li>Identification des opportunités de transformation</li></ul>
+      </article>
+      <article class="card rev">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></div>
+        <span class="num">02</span><h3>Transformation des processus métiers</h3>
+        <ul><li>Cartographie des processus</li><li>Optimisation des opérations</li><li>Automatisation des tâches répétitives</li><li>Digitalisation des workflows</li><li>Amélioration de la collaboration</li></ul>
+      </article>
+      <article class="card rev">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+        <span class="num">03</span><h3>Solutions digitales &amp; intégration</h3>
+        <ul><li>Sélection de solutions adaptées</li><li>Intégration d’outils numériques</li><li>Solutions CRM et ERP</li><li>Business Intelligence et reporting</li><li>Intelligence artificielle et automatisation</li></ul>
+      </article>
+      <article class="card rev">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <span class="num">04</span><h3>Pilotage &amp; conduite du changement</h3>
+        <ul><li>Gestion de projets digitaux</li><li>Coordination des parties prenantes</li><li>Méthodes Agile et amélioration continue</li><li>Formation des utilisateurs</li><li>Suivi des KPI et mesure de la performance</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOS SOLUTIONS ===== -->
+<section class="gris" id="solutions">
+  <div class="wrap">
+    <p class="eyebrow rev">Nos solutions</p>
+    <h2 class="rev">Des solutions concrètes pour répondre aux enjeux de votre organisation.</h2>
+    <div class="bento">
+      <article class="card big rev"><h3>Automatiser les processus et réduire les tâches manuelles</h3><p>Moins de ressaisies, moins d’erreurs : les équipes se concentrent sur ce qui crée de la valeur.</p>
+        <div class="viz"><svg viewBox="0 0 300 90" aria-hidden="true"><g fill="#fff" stroke="#c7d0f5" stroke-width="1.5"><rect x="4" y="26" width="70" height="38" rx="10"/><rect x="115" y="26" width="70" height="38" rx="10"/><rect x="226" y="26" width="70" height="38" rx="10" fill="#4263EB" stroke="#4263EB"/></g><path d="M74 45h41M185 45h41" stroke="#4263EB" stroke-width="2" stroke-dasharray="4 4"/><path d="m220 40 6 5-6 5" stroke="#fff" fill="none" stroke-width="2"/></svg></div></article>
+      <article class="card big rev"><h3>Centraliser les données et améliorer leur exploitation</h3><p>Une source de vérité partagée, fiable et directement exploitable par les directions métiers.</p>
+        <div class="viz"><svg viewBox="0 0 300 90" aria-hidden="true"><g fill="#4263EB"><rect x="20" y="50" width="28" height="36" rx="5" opacity=".35"/><rect x="62" y="34" width="28" height="52" rx="5" opacity=".5"/><rect x="104" y="42" width="28" height="44" rx="5" opacity=".65"/><rect x="146" y="20" width="28" height="66" rx="5" opacity=".8"/><rect x="188" y="8" width="28" height="78" rx="5"/></g><rect x="236" y="30" width="50" height="56" rx="8" fill="#7c5cf0" opacity=".8"/></svg></div></article>
+      <article class="card rev"><h3>Optimiser le pilotage grâce aux tableaux de bord</h3><p>Des indicateurs clairs pour décider vite et suivre les effets de chaque action.</p>
+        <div class="viz"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M5 70 L45 50 L85 58 L125 28 L165 36 L195 14" fill="none" stroke="#4263EB" stroke-width="3" stroke-linecap="round"/><path d="M5 85h190" stroke="#e4e8ef" stroke-width="2"/></svg></div></article>
+      <article class="card rev"><h3>Fluidifier la gestion commerciale et la relation client</h3><p>Du premier contact au suivi client, un parcours cohérent et visible de toute l’équipe.</p>
+        <div class="viz"><svg viewBox="0 0 200 90" aria-hidden="true"><g fill="#eef1ff" stroke="#c7d0f5"><rect x="4" y="4" width="56" height="82" rx="8"/><rect x="72" y="4" width="56" height="82" rx="8"/><rect x="140" y="4" width="56" height="82" rx="8"/></g><g fill="#4263EB"><rect x="12" y="14" width="40" height="14" rx="4"/><rect x="12" y="34" width="40" height="14" rx="4" opacity=".6"/><rect x="80" y="14" width="40" height="14" rx="4" opacity=".8"/><rect x="148" y="14" width="40" height="14" rx="4" opacity=".5"/></g></svg></div></article>
+      <article class="card rev"><h3>Connecter les outils et les systèmes d’information</h3><p>Des outils qui échangent entre eux, pour en finir avec les silos et les doublons.</p>
+        <div class="viz"><svg viewBox="0 0 200 90" aria-hidden="true"><g stroke="#c7d0f5" stroke-width="2"><path d="M100 45 30 20M100 45 30 70M100 45 170 20M100 45 170 70"/></g><circle cx="100" cy="45" r="12" fill="#4263EB"/><g fill="#fff" stroke="#4263EB" stroke-width="2"><circle cx="30" cy="20" r="8"/><circle cx="30" cy="70" r="8"/><circle cx="170" cy="20" r="8"/><circle cx="170" cy="70" r="8"/></g></svg></div></article>
+      <article class="card big rev"><h3>Intégrer l’intelligence artificielle dans les opérations</h3><p>Des usages ciblés et maîtrisés, choisis pour leur utilité réelle dans vos processus.</p>
+        <div class="viz"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M150 8l9 26 26 9-26 9-9 26-9-26-26-9 26-9z" fill="#7c5cf0"/><circle cx="230" cy="22" r="6" fill="#4263EB"/><circle cx="70" cy="64" r="5" fill="#4263EB" opacity=".5"/></svg></div></article>
+      <article class="card big rev"><h3>Améliorer la collaboration entre les équipes</h3><p>Des espaces et des workflows partagés pour que l’information circule entre les services.</p>
+        <div class="viz"><svg viewBox="0 0 300 90" aria-hidden="true"><g fill-opacity=".55"><circle cx="110" cy="45" r="32" fill="#4263EB"/><circle cx="150" cy="45" r="32" fill="#7c5cf0"/><circle cx="190" cy="45" r="32" fill="#9db0ff"/></g></svg></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOTRE MÉTHODOLOGIE (interactive en CSS pur : boutons radio) ===== -->
+<section id="approche">
+  <div class="wrap">
+    <p class="eyebrow rev">Notre approche</p>
+    <h2 class="rev">Une transformation structurée. Des résultats mesurables.</h2>
+
+    <div class="etapes rev">
+      <input type="radio" name="etape" id="s1" checked aria-label="Étape 1 : Comprendre">
+      <input type="radio" name="etape" id="s2" aria-label="Étape 2 : Diagnostiquer">
+      <input type="radio" name="etape" id="s3" aria-label="Étape 3 : Concevoir">
+      <input type="radio" name="etape" id="s4" aria-label="Étape 4 : Déployer">
+      <input type="radio" name="etape" id="s5" aria-label="Étape 5 : Optimiser">
+
+      <div class="steps">
+        <label for="s1"><b>1</b><span>COMPRENDRE</span></label>
+        <label for="s2"><b>2</b><span>DIAGNOSTIQUER</span></label>
+        <label for="s3"><b>3</b><span>CONCEVOIR</span></label>
+        <label for="s4"><b>4</b><span>DÉPLOYER</span></label>
+        <label for="s5"><b>5</b><span>OPTIMISER</span></label>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p1"><div><h3>1. Comprendre</h3><p>Analyser les besoins, les enjeux et les processus existants. Nous partons de votre réalité, pas d’un outil.</p></div>
+          <ul><li>Entretiens avec les dirigeants et les équipes</li><li>Analyse des enjeux et des contraintes</li><li>Revue des processus et des outils en place</li></ul></div>
+        <div class="panel" id="p2"><div><h3>2. Diagnostiquer</h3><p>Identifier les points de friction et les opportunités d’amélioration.</p></div>
+          <ul><li>Repérage des points de friction</li><li>Évaluation de la maturité digitale</li><li>Hiérarchisation des opportunités</li></ul></div>
+        <div class="panel" id="p3"><div><h3>3. Concevoir</h3><p>Définir les solutions, les priorités et la feuille de route.</p></div>
+          <ul><li>Choix des solutions adaptées</li><li>Priorisation et feuille de route</li><li>Définition des indicateurs de réussite</li></ul></div>
+        <div class="panel" id="p4"><div><h3>4. Déployer</h3><p>Piloter la mise en œuvre et coordonner les intervenants.</p></div>
+          <ul><li>Gestion de projet et coordination</li><li>Intégration des outils</li><li>Formation des utilisateurs</li></ul></div>
+        <div class="panel" id="p5"><div><h3>5. Optimiser</h3><p>Mesurer les performances, accompagner les utilisateurs et améliorer les dispositifs.</p></div>
+          <ul><li>Suivi des KPI</li><li>Retours des utilisateurs</li><li>Améliorations continues</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENGAGEMENTS / À PROPOS ===== -->
+<section class="gris" id="apropos">
+  <div class="wrap">
+    <p class="eyebrow rev">À propos &amp; engagements</p>
+    <h2 class="rev">La technologie au service de la performance humaine et opérationnelle.</h2>
+    <p class="lead rev">Bnext n’est ni un éditeur de logiciels ni une agence qui vend des outils. Nous partons de vos enjeux métiers, puis nous choisissons, avec vous, les solutions qui y répondent.</p>
+    <div class="eng">
+      <div class="rev"><span class="num">01</span><h3>Centrés sur les besoins métiers</h3><p>Chaque projet commence par vos objectifs et vos contraintes, pas par un outil.</p></div>
+      <div class="rev"><span class="num">02</span><h3>Adaptés à votre réalité</h3><p>Des solutions dimensionnées pour votre taille, votre culture et vos ressources.</p></div>
+      <div class="rev"><span class="num">03</span><h3>Collaboratifs et transparents</h3><p>Des échanges réguliers, des décisions partagées, des priorités claires.</p></div>
+      <div class="rev"><span class="num">04</span><h3>Tournés vers le résultat</h3><p>Des indicateurs définis dès le départ et une amélioration continue après le déploiement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL + CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rev">
+      <p class="eyebrow">Contact</p>
+      <h2>Votre prochaine transformation commence par une conversation.</h2>
+      <p class="lead">Vous avez un projet de digitalisation, un processus à optimiser ou une organisation à faire évoluer ? Échangeons sur vos enjeux et identifions ensemble les premières pistes d’amélioration.</p>
+    </div>
+
+    <!-- Validation HTML5 + envoi vers Supabase (voir le script en bas de page) -->
+    <form class="rev" id="form-contact" novalidate>
+      <div>
+        <label class="champ" for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" required minlength="2" maxlength="100">
+        <p class="aide">Veuillez indiquer votre nom.</p>
+      </div>
+      <div>
+        <label class="champ" for="email">Adresse e-mail professionnelle</label>
+        <input type="email" id="email" name="email" autocomplete="email" required maxlength="200">
+        <p class="aide">Veuillez saisir une adresse e-mail valide.</p>
+      </div>
+      <div>
+        <label class="champ" for="entreprise">Entreprise (facultatif)</label>
+        <input type="text" id="entreprise" name="entreprise" autocomplete="organization" maxlength="150">
+      </div>
+      <div>
+        <label class="champ" for="besoin">Votre besoin</label>
+        <select id="besoin" name="besoin" required>
+          <option value="">Choisissez…</option>
+          <option>Conseil &amp; stratégie digitale</option>
+          <option>Transformation des processus métiers</option>
+          <option>Solutions digitales &amp; intégration</option>
+          <option>Pilotage &amp; conduite du changement</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div>
+        <label class="champ" for="message">Votre projet en quelques lignes</label>
+        <textarea id="message" name="message" required minlength="10" maxlength="5000"></textarea>
+        <p class="aide">Décrivez votre projet en 10 caractères minimum.</p>
+      </div>
+      <!-- Champ piège anti-spam : invisible pour un humain -->
+      <div class="piege" aria-hidden="true">
+        <label for="site">Ne pas remplir</label>
+        <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="consentement" name="consentement" required>
+        J’accepte que mes informations soient utilisées pour répondre à ma demande.
+      </label>
+      <button class="btn btn-p" type="submit" id="envoyer">Parlons de votre projet</button>
+      <p id="statut" role="status" aria-live="polite"></p>
+      <p class="note">Vos informations sont enregistrées uniquement pour vous répondre.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== PIED DE PAGE ===== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#accueil"><i>B</i><span>b<b>next</b></span></a>
+        <p style="margin-top:14px;color:var(--texte);max-width:300px">Bnext accompagne les organisations dans la conception et le déploiement de solutions de transformation digitale.</p>
+      </div>
+      <div><h4>Navigation</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#approche">Approche</a></li><li><a href="#apropos">À propos</a></li></ul></div>
+      <div><h4>Expertises</h4><ul><li><a href="#expertises">Conseil &amp; stratégie</a></li><li><a href="#expertises">Processus métiers</a></li><li><a href="#expertises">Solutions &amp; intégration</a></li><li><a href="#expertises">Pilotage &amp; changement</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></li><li>[Adresse à compléter]</li><li>[Téléphone à compléter]</li><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
+    </div>
+
+    <div class="legal">
+      <details><summary>Mentions légales</summary><p>[À compléter : raison sociale Bnext, forme juridique, capital, SIREN, siège social, directeur de la publication, hébergeur.]</p></details>
+      <details><summary>Politique de confidentialité</summary><p>[À compléter : données collectées via le formulaire, finalité, durée de conservation, droits des personnes, contact.]</p></details>
+    </div>
+
+    <div class="bas"><span>© 2026 Bnext. Tous droits réservés.</span></div>
+  </div>
+</footer>
+
+<script>
+  // Valeurs de votre projet Supabase
+  var SUPABASE_URL = "https://jpelhfeinnpzykcxydki.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_dkREfDYei4Xti4dcs0SXJA_kR8dGOke";
+
+  var form = document.getElementById("form-contact");
+  var statut = document.getElementById("statut");
+  var bouton = document.getElementById("envoyer");
+
+  function afficher(texte, classe) { statut.textContent = texte; statut.className = classe || ""; }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.site.value.trim() !== "") { afficher("Merci, votre demande a bien été envoyée.", "ok"); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    bouton.disabled = true;
+    afficher("Envoi en cours…");
+
+    fetch(SUPABASE_URL + "/rest/v1/demandes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Prefer": "return=minimal" },
+      body: JSON.stringify({
+        nom: form.nom.value.trim(),
+        email: form.email.value.trim(),
+        entreprise: form.entreprise.value.trim(),
+        besoin: form.besoin.value,
+        message: form.message.value.trim()
+      })
+    })
+    .then(function (r) {
+      if (!r.ok) { throw new Error("Statut " + r.status); }
+      form.reset();
+      afficher("Merci, votre demande a bien été envoyée.", "ok");
+    })
+    .catch(function (err) {
+      console.error(err);
+      afficher("L’envoi a échoué. Vérifiez votre connexion et réessayez.", "ko");
+    })
+    .then(function () { bouton.disabled = false; });
+  });
+</script>
+</body>
+</html>
